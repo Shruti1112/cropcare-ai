@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Panel | CropCare AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            display: flex;
+            background: #f4f6f8;
+            color: #333;
+        }
+
+        /* ---------- SIDEBAR ---------- */
+        .sidebar {
+            width: 260px;
+            min-height: 100vh;
+            background: #1e293b;
+            color: #fff;
+            padding: 20px;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 22px;
+            color: #38bdf8;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            text-decoration: none;
+            color: #e5e7eb;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover {
+            background: #334155;
+        }
+
+        .sidebar .btn {
+            background: #22c55e;
+            color: #000;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .sidebar .logout {
+            background: #ef4444;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        /* ---------- MAIN ---------- */
+        .main {
+            flex: 1;
+            padding: 30px;
+        }
+
+        .main h1 {
+            margin-bottom: 20px;
+            font-size: 28px;
+            color: #1e293b;
+        }
+
+        .section {
+            background: #fff;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .section h2 {
+            margin-bottom: 15px;
+            color: #0f172a;
+            font-size: 20px;
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        table th, table td {
+            padding: 10px;
+            border: 1px solid #e5e7eb;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        table th {
+            background: #f1f5f9;
+            font-weight: 600;
+        }
+
+        table tr:nth-child(even) {
+            background: #f9fafb;
+        }
+
+        .small {
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        .download-btn {
+            background: #38bdf8;
+            padding: 6px 10px;
+            color: #000;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ---------- SIDEBAR ---------- -->
+<div class="sidebar">
+    <h2>CropCare AI</h2>
+
+    <a href="/admin">Dashboard</a>
+    <a href="/dashboard" class="btn">🌱 Predict Disease</a>
+
+    <a href="#users">Users</a>
+    <a href="#predictions">Predictions</a>
+    <a href="#reports">Reports</a>
+
+    <a href="/logout" class="logout">Logout</a>
+</div>
+
+<!-- ---------- MAIN CONTENT ---------- -->
+<div class="main">
+
+    <h1>Admin Panel</h1>
+
+    <!-- USERS -->
+    <div class="section" id="users">
+        <h2>Users</h2>
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+            </tr>
+
+            {% for user in users %}
+            <tr>
+                <td>{{ user.id }}</td>
+                <td>{{ user.name }}</td>
+                <td>{{ user.email }}</td>
+                <td>{{ user.role }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <!-- PREDICTIONS -->
+    <div class="section" id="predictions">
+        <h2>Predictions</h2>
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>User</th>
+                <th>Crop</th>
+                <th>Disease</th>
+                <th>Confidence</th>
+            </tr>
+
+            {% for p in predictions %}
+            <tr>
+                <td>{{ p.id }}</td>
+                <td>{{ p.user }}</td>
+                <td>{{ p.crop }}</td>
+                <td>{{ p.disease_name }}</td>
+                <td>{{ p.confidence }}%</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <!-- REPORTS -->
+    <div class="section" id="reports">
+        <h2>Reports</h2>
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>User</th>
+                <th>File</th>
+                <th>Date</th>
+                <th>Action</th>
+            </tr>
+
+            {% for r in reports %}
+            <tr>
+                <td>{{ r.id }}</td>
+                <td>{{ r.user }}</td>
+                <td class="small">{{ r.file_name }}</td>
+                <td>{{ r.created_at }}</td>
+                <td>
+                    <a href="/admin/download_report/{{ r.id }}" class="download-btn">
+                        Download
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>

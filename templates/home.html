@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CropCare AI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="navbar-overlay"></div>
+
+    <div class="nav-top">
+        <div class="nav-links">
+            
+            <a href="#">Home</a>
+            <a href="#features">Features</a>
+            <a href="#how-it-works">How It Works</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+
+            {% if user %}
+                <span class="welcome">Welcome, {{ user }}!</span>
+                <a href="{{ url_for('logout') }}" class="btn logout-btn">Logout</a>
+            {% else %}
+                <a href="{{ url_for('login') }}" class="btn login-btn">Login</a>
+                <a href="{{ url_for('signup') }}" class="btn signup-btn">Sign Up</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- HERO CONTENT -->
+    <div class="hero-text">
+        <div class="logo">🌱 CropCare AI</div>
+        <p>Detect crop diseases early and protect your harvest with intelligent insights.</p>
+        {% if user %}
+            <a href="{{ url_for('dashboard') }}" class="btn btn-hero">Predict Disease</a>
+        {% else %}
+            <a href="{{ url_for('signup') }}" class="btn btn-hero">Get Started</a>
+        {% endif %}
+    </div>
+</nav>
+
+<!-- FEATURES -->
+<section id="features" class="features">
+    <h2>Our Features</h2>
+    <div class="carousel">
+        <div class="carousel-track">
+            <div class="card"><div class="icon">⚡</div><h3>Instant Insights</h3><p>AI-driven analysis for quick decisions.</p></div>
+            <div class="card"><div class="icon">🧠</div><h3>Smart AI Models</h3><p>Highly accurate disease detection.</p></div>
+            <div class="card"><div class="icon">🌿</div><h3>Healthy Crops</h3><p>Actionable treatment guidance.</p></div>
+            <div class="card"><div class="icon">🌐</div><h3>Multi-Language</h3><p>Supports multiple languages.</p></div>
+            <div class="card"><div class="icon">📄</div><h3>Download Reports</h3><p>Export results in PDF.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how-it-works" class="how-static">
+    <h2>How It Works</h2>
+    <div class="how-steps">
+        <div class="step" data-step="1"><h3>Select Crop</h3><p>Choose the crop you want to analyze.</p></div>
+        <div class="step" data-step="2"><h3>Select Language</h3><p>Choose your preferred language.</p></div>
+        <div class="step" data-step="3"><h3>Upload Image</h3><p>Upload a clear leaf image.</p></div>
+        <div class="step" data-step="4"><h3>Predict Disease</h3><p>AI predicts disease accurately.</p></div>
+        <div class="step" data-step="5"><h3>Download Report</h3><p>Get treatment and report.</p></div>
+    </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+    <div class="stat"><h3>95%</h3><p>Detection Accuracy</p></div>
+    <div class="stat"><h3>2+</h3><p>Crop Varieties</p></div>
+    <div class="stat"><h3>5s</h3><p>Average Analysis Time</p></div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="about">
+    <div class="about-content">
+        <h2>About CropCare AI</h2>
+        <p>We combine artificial intelligence with modern agriculture practices to help farmers detect diseases early.</p>
+    </div>
+    <div class="about-image">
+        <img src="{{ url_for('static', filename='images/img1.jpeg') }}" alt="About Image" class="about-img">
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="ctas">
+    <div class="cta">
+        <h2>Ready to Protect Your Crops?</h2>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+    <h2>Contact Us</h2>
+    <p>Have questions? We'd love to hear from you.</p>
+    <div class="contact-box">
+        <p><strong>Email1:</strong> kadamshruti497@gmail.com</p>
+        <p> dishashinde06115@gmail.com</p>
+        <p><strong>Phone:</strong> +91 9XXXXXXXXX</p>
+        <p><strong>Location:</strong> Pune, India</p>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <p>🌱 CropCare AI | Designed for Sustainable Agriculture &copy; 2026</p>
+    <div class="footer-links">
+        <a href="#">Home</a>
+        <a href="#features">Features</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,147 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Inter", sans-serif;
+}
+
+body {
+    height: 100vh;
+    background: #f4f6f8;
+}
+
+.auth-wrapper {
+    display: flex;
+    height: 100vh;
+}
+
+/* Left panel */
+.auth-info {
+    flex: 1;
+    background: linear-gradient(135deg, #1b5e20, #2e7d32);
+    color: white;
+    padding: 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.auth-info h1 {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.auth-info p {
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.auth-info ul {
+    list-style: none;
+}
+
+.auth-info ul li {
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+/* Right panel */
+.auth-form {
+    flex: 1;
+    background: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 60px;
+}
+
+.auth-form h2 {
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 25px;
+}
+
+.field {
+    margin-bottom: 18px;
+}
+
+.field label {
+    display: block;
+    font-size: 13px;
+    color: #555;
+    margin-bottom: 6px;
+}
+
+.field input {
+    width: 70%;
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+.field input:focus {
+    border-color: #2e7d32;
+    outline: none;
+}
+
+/* Button */
+button {
+    width: 50%;
+    padding: 12px;
+    background: #2e7d32;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    cursor: pointer;
+    margin-top: 20px;
+    margin-left:50px;
+}
+
+button:hover {
+    background: #256528;
+}
+
+/* Error */
+.error-box {
+    background: #fdecea;
+    color: #b00020;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+/* Bottom text */
+.bottom-text {
+    
+    margin-top: 20px;
+    margin-left:110px;
+    font-size: 15px;
+}
+
+.bottom-text a {
+    color: #2e7d32;
+    font-weight: 500;
+    text-decoration: none;
+}
+.btn-report {
+    margin-top: 15px;
+    padding: 10px 20px;
+    background: #2e7d32;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+
+}

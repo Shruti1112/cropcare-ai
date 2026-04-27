@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CropCare AI Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+
+<div class="overlay"></div>
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+  <h2>🌱 CropCare</h2>
+  <nav>
+    <a href="{{ url_for('home') }}">Home</a>
+    <a class="active">Analyze Crop</a>
+    <a class="logout" href="{{ url_for('logout') }}">Logout</a>
+  </nav>
+</aside>
+
+<!-- MAIN -->
+
+<main class="main">
+
+<div class="flip-card">
+  <div class="flip-inner {% if prediction %}flipped{% endif %}">
+
+```
+<!-- FRONT -->
+<section class="front">
+  <h1>Crop Disease Detection</h1>
+  <p class="subtitle">Upload leaf image for AI analysis</p>
+
+  <form method="post" enctype="multipart/form-data">
+
+    <label>Crop</label>
+    <select name="crop" required>
+      <option disabled selected>Select crop</option>
+      {% for c in crops %}
+      <option value="{{ c }}">{{ c }}</option>
+      {% endfor %}
+    </select>
+
+    <label>Language</label>
+    <select name="language" required>
+      <option disabled selected>Select language</option>
+      {% for l in languages %}
+      <option value="{{ l }}">{{ l }}</option>
+      {% endfor %}
+    </select>
+
+    <label>Leaf Image</label>
+    <input type="file" name="image" required>
+
+    <button type="submit">Analyze Crop</button>
+  </form>
+</section>
+
+<!-- BACK -->
+<section class="back">
+  <h2>Diagnosis Result</h2>
+
+
+  {% if warning %}
+  <div class="warning-box">
+    ⚠️ {{ warning }}
+  </div>
+  {% endif %}
+
+  <span class="status">{{ prediction }}</span>
+
+  <div class="result-box">
+
+    <p class="confidence">
+      <b>Confidence:</b> {{ confidence }}%
+    </p>
+
+    <!-- Severity -->
+    <p class="
+      {% if severity in ['Severe','गंभीर'] %}severe
+      {% elif severity in ['Moderate','मध्यम'] %}moderate
+      {% else %}mild
+      {% endif %}
+    ">
+      <b>Severity:</b> {{ severity }}
+    </p>
+
+    <!-- Disease Info -->
+    <div class="desc">
+      <p><strong>Description:</strong> {{ disease.description }}</p>
+      <p><strong>Symptoms:</strong> {{ disease.symptoms }}</p>
+      <p><strong>Treatment:</strong> {{ disease.treatment }}</p>
+      <p><strong>Prevention:</strong> {{ disease.prevention }}</p>
+    </div>
+
+    <!-- WEATHER -->
+    {% if weather %}
+    <div class="weather-box">
+      <p><b>{{ translate("Temperature", language) }}:</b> {{ weather.temp }} °C</p>
+      <p><b>{{ translate("Humidity", language) }}:</b> {{ weather.humidity }} %</p>
+    </div>
+    {% endif %}
+
+    <!-- ADVICE -->
+    {% if advice %}
+    <p class="advice">
+      <b>{{ translate("Smart Advice", language) }}:</b> {{ advice }}
+    </p>
+    {% endif %}
+
+  </div>
+
+  <!-- ACTION BUTTONS -->
+  <div class="action-buttons">
+    <a href="{{ disease.source }}" target="_blank" class="source-btn">
+      🔗 Official Source
+    </a>
+
+    <a href="{{ url_for('download_report') }}" class="primary-btn">
+      📄 Download Report
+    </a>
+</section>
+```
+
+  </div>
+</div>
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,163 @@
+* {
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: url("/static/images/farm-bg.jpg") center / cover no-repeat;
+  display: flex;
+}
+
+/* OVERLAY */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 240px;
+  padding: 28px;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(14px);
+  color: white;
+}
+
+.sidebar nav a {
+  display: block;
+  padding: 12px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  color: white;
+}
+
+.sidebar nav a.logout {
+  margin-top: 40px;
+  color: #ffb3b3;
+}
+
+/* MAIN */
+.main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* FLIP CARD */
+.flip-card {
+  width: 440px;
+  height: 700px;
+  perspective: 1200px;
+}
+
+.flip-inner {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.9s ease;
+  transform-style: preserve-3d;
+}
+
+.flip-inner.flipped {
+  transform: rotateY(180deg);
+}
+
+/* CARD */
+.front, .back {
+  position: absolute;
+  inset: 0;
+  padding: 30px;
+  border-radius: 20px;
+  background: #2e7d32);
+  backdrop-filter: blur(16px);
+border: 1px solid rgba(255,255,255,0.3);
+  color: #fff;
+  backface-visibility: hidden;
+box-shadow: 0 40px 80px rgba(0,0,0,0.6);
+}
+
+.back {
+  transform: rotateY(180deg);
+}
+
+/* FORM */
+label {
+  font-size: 13px;
+  margin-top: 14px;
+  display: block;
+}
+
+select, input {
+  width: 100%;
+  padding: 12px;
+  margin-top: 6px;
+  border-radius: 10px;
+  border: none;
+  background: rgba(255,255,255,0.2);
+  color: #fff;
+}
+select option {
+  color: #000;
+}
+
+/* BUTTON */
+button, .secondary {
+  width: 100%;
+  margin-top: 50px;
+  padding: 14px;
+  border-radius: 12px;
+  border: none;
+  background: #2e7d32;
+  color: white;
+  text-align: center;
+  text-decoration: none;
+}
+
+/* RESULT */
+.status {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 20px;
+  background: rgba(102,187,106,0.3);
+  margin: 20px 0;
+}
+
+.confidence {
+  margin-bottom: 16px;
+}
+.action-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 24px;
+}
+
+.action-buttons a {
+    text-align: center;
+}
+.source-btn,
+.source-btn:visited {
+    display: inline-block;
+    padding: 12px 20px;
+    background: rgba(255,255,255,0.18);
+    color: #ffffff;              /* FORCE WHITE */
+    border-radius: 18px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    border: 1px solid rgba(255,255,255,0.35);
+}
+.warning-box {
+  background: rgba(255, 0, 0, 0.2);
+  color: #ff4d4d;
+  padding: 10px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  font-weight: 500;
+  text-align: center;
+}
+

@@ -1,0 +1,24 @@
+# secrets
+.env
+
+# python
+__pycache__/
+*.pyc
+
+# database
+project.db
+
+# uploads & reports
+static/uploads/
+reports/
+
+# model files (optional if large)
+models/model.h5
+models/class_indices.json
+
+# system files
+.DS_Store
+Thumbs.db
+
+#dataset
+dataset/

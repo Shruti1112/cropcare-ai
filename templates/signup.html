@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sign Up | CropCare AI</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+</head>
+<body>
+<div class="auth-wrapper">
+
+    <!-- Left Info Panel -->
+    <div class="auth-info">
+        <h1>CropCare AI 🌱</h1>
+        <p>Smart crop disease detection using AI. Create your account to start protecting your crops!</p>
+        <ul>
+            <li>✔ AI-based disease detection</li>
+            <li>✔ Multilingual support</li>
+            <li>✔ Expert treatment advice</li>
+        </ul>
+    </div>
+
+    <!-- Right Signup Panel -->
+    <div class="auth-form">
+        <h2>Create Account</h2>
+        <p class="subtitle">Sign up to access your dashboard</p>
+
+        {% if error %}
+            <div class="error-box">{{ error }}</div>
+        {% endif %}
+
+        <form method="POST">
+            <div class="field">
+                <label>Full Name</label>
+                <input type="text" name="name" placeholder="Enter Name" required>
+            </div>
+            <div class="field">
+                <label>Email</label>
+                <input type="email" name="email" placeholder="Enter Email" required>
+            </div>
+            <div class="field">
+                <label>Password</label>
+                <input type="password" name="password" placeholder="••••••••" required>
+            </div>
+            <button type="submit">Sign Up</button>
+        </form>
+
+        <p class="bottom-text">
+            Already have an account? <a href="{{ url_for('login') }}">Login</a>
+        </p>
+    </div>
+
+</div>
+</body>
+</html>
